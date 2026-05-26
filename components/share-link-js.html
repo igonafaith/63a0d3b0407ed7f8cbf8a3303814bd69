@@ -27,6 +27,10 @@
       '<a class="share-email" href="mailto:?subject='+title+'&body='+url+'" aria-label="Email"><i class="ri-mail-line"></i><span class="share-text">Email</span></a>' +
       '<button type="button" class="share-copy" aria-label="Salin URL"><i class="ri-link"></i><span class="share-text">Salin</span></button>';
 
+    // Sembunyikan built-in share bar (di luar .post-body) jika ada
+    var ex = document.querySelectorAll('.share-bar');
+    for(var i=0;i<ex.length;i++){ if(!body.contains(ex[i])) ex[i].style.display='none'; }
+
     body.appendChild(bar);
 
     var copyBtn = bar.querySelector('.share-copy');
